@@ -40,13 +40,13 @@ body {
 
 /* Vintage Neon Midnight Cassette Shell */
 .cassette {
-  width: 320px;
-  height: 206px;
+  width: 316px;
+  height: 202px;
   margin: 0 auto;
   background: linear-gradient(145deg, rgba(16, 12, 34, 0.96), rgba(8, 6, 20, 0.98));
   border: 2.5px solid #00f0ff;
-  border-radius: 16px;
-  padding: 14px 16px 10px;
+  border-radius: 15px;
+  padding: 13px 15px 9px;
   box-shadow:
     0 16px 32px rgba(0, 0, 0, 0.65),
     0 0 20px rgba(0, 240, 255, 0.35),
@@ -69,9 +69,9 @@ body {
     0 0 28px rgba(0, 240, 255, 0.6);
 }
 
-/* Slid Inside the Handheld Player */
+/* Centered & Snugly Seated Inside the Walkman Door */
 .cassette.inserted {
-  transform: rotate(0deg) translateY(236px) scale(0.95);
+  transform: rotate(0deg) translateY(254px) scale(0.92);
   box-shadow: none;
   cursor: default;
 }
@@ -96,7 +96,7 @@ body {
   color: #1e1b18;
   border-radius: 10px;
   padding: 7px 11px;
-  height: 104px;
+  height: 102px;
   border: 1.5px solid #fff7ed;
   border-bottom: 5px solid #c2410c;
   box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.45);
@@ -173,10 +173,10 @@ body {
 /* Tape Window & Neon Reels */
 .window {
   background: #05040a;
-  width: 205px;
-  height: 48px;
-  margin: 12px auto 0;
-  border-radius: 24px;
+  width: 202px;
+  height: 46px;
+  margin: 11px auto 0;
+  border-radius: 23px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -194,8 +194,8 @@ body {
 }
 
 .reel {
-  width: 34px;
-  height: 34px;
+  width: 33px;
+  height: 33px;
   border-radius: 50%;
   border: 3.5px dashed #00f0ff;
   box-shadow: 0 0 7px rgba(0, 240, 255, 0.65);
@@ -221,13 +221,13 @@ body {
 
 /* Handheld Cassette Player (Walkman) */
 .walkman {
-  width: 346px;
-  height: 256px;
+  width: 348px;
+  height: 264px;
   margin: 20px auto 0;
   background: linear-gradient(160deg, #231942 0%, #140e29 100%);
   border: 3px solid #6366f1;
   border-radius: 22px;
-  padding: 12px 14px;
+  padding: 12px 14px 14px;
   box-shadow:
     0 24px 45px rgba(0, 0, 0, 0.7),
     inset 0 2px 3px rgba(255, 255, 255, 0.15);
@@ -265,7 +265,7 @@ body {
 
 .walkman-door {
   width: 100%;
-  height: 204px;
+  height: 212px;
   background: rgba(9, 7, 20, 0.75);
   border: 2px dashed rgba(0, 240, 255, 0.45);
   border-radius: 14px;
@@ -297,33 +297,35 @@ body {
   z-index: 10;
 }
 
-/* Headphone Jack & Wired Earphones */
+/* Headphone Jack & Realistic Proportional Wired Earphones */
 .earphone-jack {
   width: 10px;
-  height: 18px;
+  height: 22px;
   background: #09090b;
   border: 2px solid #00f0ff;
   border-radius: 3px;
   position: absolute;
   right: -11px;
-  top: 42px;
+  top: 44px;
 }
 
 .earphone-wires {
   position: absolute;
-  right: -135px;
+  right: -252px;
   top: 34px;
-  width: 145px;
-  height: 110px;
+  width: 245px;
+  height: 255px;
   pointer-events: none;
   z-index: 1;
 }
 
-@media (max-width: 560px) {
+@media (max-width: 760px) {
   .earphone-wires {
-    right: -35px;
+    right: -65px;
     top: 235px;
-    transform: rotate(65deg) scale(0.85);
+    width: 195px;
+    height: 205px;
+    transform: rotate(55deg);
   }
 }
 
