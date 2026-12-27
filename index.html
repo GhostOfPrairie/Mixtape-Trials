@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Mixtape</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="player-container">
+    <!-- Cassette Body -->
+    <div class="cassette">
+      <div class="label">
+        <span class="side-badge" id="side-label">SIDE A</span>
+        <h2 id="track-title">Loading...</h2>
+        <p id="track-artist">Mixtape Vol. 1</p>
+      </div>
+
+      <!-- Tape Window & Spinning Reels -->
+      <div class="window">
+        <div class="reel" id="reel-left"></div>
+        <div class="reel" id="reel-right"></div>
+      </div>
+    </div>
+
+    <!-- Tactile Control Buttons -->
+    <div class="controls">
+      <button id="prev-btn">⏮ Prev</button>
+      <button id="play-btn">▶ Play</button>
+      <button id="next-btn">Next ⏭</button>
+      <button id="flip-btn">🔄 Flip Side</button>
+    </div>
+
+    <audio id="audio-player"></audio>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
