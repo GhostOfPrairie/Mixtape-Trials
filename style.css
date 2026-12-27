@@ -3,7 +3,6 @@
 }
 
 body {
-  /* Purple & Sunset Orange Hue */
   background: linear-gradient(155deg, #1b1035 0%, #4c1d57 42%, #9a3412 78%, #ea580c 100%);
   color: #f8fafc;
   font-family: 'Space Mono', monospace;
@@ -54,6 +53,7 @@ body {
   position: relative;
   z-index: 5;
   cursor: pointer;
+  transform-origin: center center;
   transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
 }
 
@@ -69,9 +69,9 @@ body {
     0 0 28px rgba(0, 240, 255, 0.6);
 }
 
-/* Centered & Snugly Seated Inside the Walkman Door */
+/* Dead-Center Inside the Walkman Window */
 .cassette.inserted {
-  transform: rotate(0deg) translateY(254px) scale(0.92);
+  transform: rotate(0deg) translateY(261px) scale(0.92);
   box-shadow: none;
   cursor: default;
 }
@@ -297,38 +297,6 @@ body {
   z-index: 10;
 }
 
-/* Headphone Jack & Realistic Proportional Wired Earphones */
-.earphone-jack {
-  width: 10px;
-  height: 22px;
-  background: #09090b;
-  border: 2px solid #00f0ff;
-  border-radius: 3px;
-  position: absolute;
-  right: -11px;
-  top: 44px;
-}
-
-.earphone-wires {
-  position: absolute;
-  right: -252px;
-  top: 34px;
-  width: 245px;
-  height: 255px;
-  pointer-events: none;
-  z-index: 1;
-}
-
-@media (max-width: 760px) {
-  .earphone-wires {
-    right: -65px;
-    top: 235px;
-    width: 195px;
-    height: 205px;
-    transform: rotate(55deg);
-  }
-}
-
 /* Progress Bar */
 .progress-wrapper {
   display: flex;
@@ -502,6 +470,7 @@ button:not(:disabled):active {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
 /* Mobile Screen Fit (Android & iPhone) */
 @media (max-width: 420px) {
   body {
@@ -518,24 +487,15 @@ button:not(:disabled):active {
   }
 
   .cassette.inserted {
-    transform: rotate(0deg) translateY(236px) scale(0.92);
+    transform: rotate(0deg) translateY(244px) scale(0.92);
   }
 
   .walkman {
     width: 318px;
     height: 244px;
-    margin-bottom: 34px;
   }
 
   .walkman-door {
     height: 194px;
-  }
-
-  .earphone-wires {
-    right: -12px;
-    top: 198px;
-    width: 145px;
-    height: 150px;
-    transform: rotate(72deg);
   }
 }
