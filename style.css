@@ -1,85 +1,206 @@
+* {
+  box-sizing: border-box;
+}
+
 body {
-  background-color: #18181b;
-  color: #fff;
-  font-family: 'Courier New', monospace;
+  /* Purple & Sunset Orange Hue */
+  background: linear-gradient(155deg, #1b1035 0%, #4c1d57 42%, #9a3412 78%, #ea580c 100%);
+  color: #f8fafc;
+  font-family: 'Space Mono', monospace;
   display: flex;
   justify-content: center;
-  align-items: center;
-  height: 100vh;
+  align-items: flex-start;
+  min-height: 100vh;
   margin: 0;
+  padding: 20px 16px 56px;
+  overflow-x: hidden;
 }
 
 .player-container {
+  width: 100%;
+  max-width: 400px;
   text-align: center;
 }
 
-/* Cassette Shell */
-.cassette {
-  width: 340px;
-  height: 215px;
-  background: #27272a;
-  border: 4px solid #3f3f46;
-  border-radius: 14px;
-  padding: 16px;
-  box-shadow: 0 15px 30px rgba(0,0,0,0.6);
-  position: relative;
+.prompt-hint {
+  font-family: 'Patrick Hand', cursive;
+  font-size: 18px;
+  color: #fed7aa;
+  margin: 0 0 12px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  transition: opacity 0.3s ease;
 }
 
-/* Paper Label */
+/* Interactive Stage */
+.stage {
+  position: relative;
+  width: 100%;
+  padding-top: 4px;
+}
+
+/* Vintage Neon Midnight Cassette Shell */
+.cassette {
+  width: 320px;
+  height: 206px;
+  margin: 0 auto;
+  background: linear-gradient(145deg, rgba(16, 12, 34, 0.96), rgba(8, 6, 20, 0.98));
+  border: 2.5px solid #00f0ff;
+  border-radius: 16px;
+  padding: 14px 16px 10px;
+  box-shadow:
+    0 16px 32px rgba(0, 0, 0, 0.65),
+    0 0 20px rgba(0, 240, 255, 0.35),
+    inset 0 0 14px rgba(255, 0, 170, 0.2);
+  position: relative;
+  z-index: 5;
+  cursor: pointer;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+}
+
+/* Slightly Tilted Before Insertion */
+.cassette.tilted {
+  transform: rotate(-5.5deg) translateY(0px);
+}
+
+.cassette.tilted:hover {
+  transform: rotate(-3deg) translateY(-4px) scale(1.02);
+  box-shadow:
+    0 22px 38px rgba(0, 0, 0, 0.75),
+    0 0 28px rgba(0, 240, 255, 0.6);
+}
+
+/* Slid Inside the Handheld Player */
+.cassette.inserted {
+  transform: rotate(0deg) translateY(236px) scale(0.95);
+  box-shadow: none;
+  cursor: default;
+}
+
+/* Corner Screws */
+.screw {
+  width: 7px;
+  height: 7px;
+  background: #00f0ff;
+  border-radius: 50%;
+  position: absolute;
+  box-shadow: 0 0 6px #00f0ff;
+}
+.top-left { top: 8px; left: 8px; }
+.top-right { top: 8px; right: 8px; }
+.bottom-left { bottom: 8px; left: 8px; }
+.bottom-right { bottom: 8px; right: 8px; }
+
+/* Cute Handwritten Orange Label */
 .label {
-  background: #fef3c7;
-  color: #18181b;
-  border-radius: 8px;
-  padding: 10px;
-  height: 95px;
-  border-bottom: 6px solid #f59e0b;
+  background: linear-gradient(135deg, #ffedd5 0%, #fdba74 45%, #fb923c 100%);
+  color: #1e1b18;
+  border-radius: 10px;
+  padding: 7px 11px;
+  height: 104px;
+  border: 1.5px solid #fff7ed;
+  border-bottom: 5px solid #c2410c;
+  box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.45);
+  text-align: left;
+}
+
+.label-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  border-bottom: 1.5px dashed rgba(124, 45, 18, 0.35);
+  padding-bottom: 3px;
 }
 
 .side-badge {
-  background: #18181b;
-  color: #fef3c7;
-  font-size: 12px;
+  background: #1e1b4b;
+  color: #ffedd5;
+  font-size: 10px;
   font-weight: bold;
   padding: 2px 6px;
-  border-radius: 4px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.mixtape-name {
+  font-family: 'Patrick Hand', cursive;
+  font-size: 15px;
+  font-weight: 700;
+  color: #7c2d12;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.drawn-heart {
+  color: #e11d48;
+  font-size: 16px;
+  display: inline-block;
+  transform: rotate(8deg);
+}
+
+.ruled-lines {
+  background: repeating-linear-gradient(
+    transparent,
+    transparent 21px,
+    rgba(124, 45, 18, 0.22) 22px
+  );
+  padding-top: 2px;
 }
 
 .label h2 {
-  margin: 8px 0 4px;
-  font-size: 18px;
+  font-family: 'Caveat', cursive;
+  margin: 0;
+  font-size: 23px;
+  line-height: 23px;
+  color: #1c1917;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .label p {
-  margin: 0;
-  font-size: 13px;
-  color: #52525b;
+  font-family: 'Patrick Hand', cursive;
+  margin: 2px 0 0;
+  font-size: 15px;
+  line-height: 20px;
+  color: #7c2d12;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-/* Tape Window & Reels */
+/* Tape Window & Neon Reels */
 .window {
-  background: #09090b;
-  width: 210px;
-  height: 55px;
-  margin: 18px auto 0;
-  border-radius: 28px;
+  background: #05040a;
+  width: 205px;
+  height: 48px;
+  margin: 12px auto 0;
+  border-radius: 24px;
   display: flex;
-  justify-content: space-around;
+  justify-content: space-between;
   align-items: center;
-  border: 2px solid #52525b;
+  padding: 0 16px;
+  border: 1.5px solid #ff00aa;
+  box-shadow: 0 0 10px rgba(255, 0, 170, 0.4);
+}
+
+.tape-strip {
+  flex: 1;
+  height: 14px;
+  background: linear-gradient(180deg, #2e1065 0%, #6b21a8 50%, #2e1065 100%);
+  margin: 0 8px;
+  border-radius: 2px;
 }
 
 .reel {
-  width: 38px;
-  height: 38px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
-  border: 4px dashed #e4e4e7;
-  box-sizing: border-box;
+  border: 3.5px dashed #00f0ff;
+  box-shadow: 0 0 7px rgba(0, 240, 255, 0.65);
 }
 
-/* Spinning Animation */
 @keyframes spin {
   100% { transform: rotate(360deg); }
 }
@@ -88,27 +209,294 @@ body {
   animation: spin 2.5s linear infinite;
 }
 
-/* Buttons */
-.controls {
-  margin-top: 20px;
+.cassette-bottom {
+  width: 62%;
+  height: 10px;
+  background: #090714;
+  border: 1.5px solid #00f0ff;
+  border-bottom: none;
+  border-radius: 6px 6px 0 0;
+  margin: 7px auto 0;
+}
+
+/* Handheld Cassette Player (Walkman) */
+.walkman {
+  width: 346px;
+  height: 256px;
+  margin: 20px auto 0;
+  background: linear-gradient(160deg, #231942 0%, #140e29 100%);
+  border: 3px solid #6366f1;
+  border-radius: 22px;
+  padding: 12px 14px;
+  box-shadow:
+    0 24px 45px rgba(0, 0, 0, 0.7),
+    inset 0 2px 3px rgba(255, 255, 255, 0.15);
+  position: relative;
+  z-index: 2;
+}
+
+.walkman-top-bar {
   display: flex;
-  gap: 8px;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  padding: 0 4px;
+}
+
+.walkman-brand {
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  color: #a5b4fc;
+}
+
+.power-led {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #3f3f46;
+  transition: background 0.3s, box-shadow 0.3s;
+}
+
+.power-led.on {
+  background: #00f0ff;
+  box-shadow: 0 0 10px #00f0ff, 0 0 18px #00f0ff;
+}
+
+.walkman-door {
+  width: 100%;
+  height: 204px;
+  background: rgba(9, 7, 20, 0.75);
+  border: 2px dashed rgba(0, 240, 255, 0.45);
+  border-radius: 14px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  transition: border-style 0.3s, background 0.3s;
+}
+
+.walkman-door.closed {
+  border-style: solid;
+  border-color: #ff00aa;
+  background: rgba(255, 0, 170, 0.06);
+}
+
+.slot-guide {
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: rgba(0, 240, 255, 0.65);
+}
+
+.door-glass {
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  background: linear-gradient(125deg, rgba(255, 255, 255, 0.12) 0%, transparent 45%);
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Headphone Jack & Wired Earphones */
+.earphone-jack {
+  width: 10px;
+  height: 18px;
+  background: #09090b;
+  border: 2px solid #00f0ff;
+  border-radius: 3px;
+  position: absolute;
+  right: -11px;
+  top: 42px;
+}
+
+.earphone-wires {
+  position: absolute;
+  right: -135px;
+  top: 34px;
+  width: 145px;
+  height: 110px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@media (max-width: 560px) {
+  .earphone-wires {
+    right: -35px;
+    top: 235px;
+    transform: rotate(65deg) scale(0.85);
+  }
+}
+
+/* Progress Bar */
+.progress-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  font-size: 12px;
+  color: #fed7aa;
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: rgba(15, 12, 32, 0.75);
+  height: 6px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+input[type="range"]:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+#progress-bar {
+  flex: 1;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #00f0ff;
+  box-shadow: 0 0 10px #00f0ff;
+  cursor: pointer;
+}
+
+/* Tactile Control Buttons */
+.controls {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
   justify-content: center;
 }
 
 button {
-  background: #e4e4e7;
-  color: #18181b;
-  border: none;
-  padding: 10px 14px;
+  background: #16122e;
+  color: #f8fafc;
+  border: 1px solid #00f0ff;
+  padding: 9px 12px;
   font-family: inherit;
+  font-size: 12px;
   font-weight: bold;
-  border-radius: 6px;
+  border-radius: 8px;
   cursor: pointer;
-  box-shadow: 0 4px 0 #71717a;
+  box-shadow: 0 4px 0 #0c4a6e;
+  transition: transform 0.05s ease, opacity 0.2s ease;
 }
 
-button:active {
+button:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+button:not(:disabled):active {
   transform: translateY(3px);
-  box-shadow: 0 1px 0 #71717a;
+  box-shadow: 0 1px 0 #0c4a6e;
+}
+
+#play-btn {
+  background: #ff00aa;
+  border-color: #ff66cc;
+  box-shadow: 0 4px 0 #831843;
+  min-width: 86px;
+}
+
+#eject-btn {
+  background: #ea580c;
+  border-color: #fdba74;
+  box-shadow: 0 4px 0 #7c2d12;
+}
+
+/* Volume Slider */
+.volume-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+  font-size: 13px;
+}
+
+#volume-slider {
+  width: 110px;
+}
+
+/* Clickable Tracklist */
+.tracklist-box {
+  margin-top: 22px;
+  background: rgba(15, 11, 30, 0.88);
+  border: 1px solid rgba(253, 186, 116, 0.4);
+  border-radius: 14px;
+  overflow: hidden;
+  text-align: left;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+
+.tracklist-header {
+  background: rgba(30, 22, 56, 0.95);
+  padding: 9px 14px;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: #fdba74;
+  border-bottom: 1px solid rgba(253, 186, 116, 0.25);
+}
+
+#tracklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.side-divider {
+  background: rgba(234, 88, 12, 0.2);
+  color: #fed7aa;
+  font-size: 11px;
+  font-weight: bold;
+  padding: 6px 14px;
+  border-bottom: 1px solid rgba(253, 186, 116, 0.15);
+}
+
+.track-item {
+  padding: 9px 14px;
+  font-size: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: #e2e8f0;
+}
+
+.track-item:hover {
+  background: rgba(0, 240, 255, 0.1);
+}
+
+.track-item.active {
+  background: rgba(255, 0, 170, 0.2);
+  color: #00f0ff;
+  font-weight: bold;
+}
+
+.track-item-title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.track-item-artist {
+  color: #94a3b8;
+  font-size: 11px;
+  white-space: nowrap;
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }

@@ -1,6 +1,6 @@
 const tracks = [
+  // SIDE A (First 13 songs, ending on Kendrick Lamar - LOVE.)
   { title: "like i do", artist: "Ariana Grande", side: "SIDE A", src: "music/Ariana Grande - like i do.mp3" },
-  { title: "LOVE. (feat. Zacari)", artist: "Kendrick Lamar", side: "SIDE A", src: "music/Kendrick Lamar - LOVE. (feat. Zacari).mp3" },
   { title: "D33P3R", artist: "Mike WiLL Made-It, Teezo Touchdown & Ludacris", side: "SIDE A", src: "music/Mike WiLL Made-It, Teezo Touchdown & Ludacris - D33P3R.mp3" },
   { title: "PRINCESS CUT", artist: "Offset & Chlöe", side: "SIDE A", src: "music/Offset & Chlöe - PRINCESS CUT.mp3" },
   { title: "Gangsta", artist: "Kehlani", side: "SIDE A", src: "music/Kehlani - Gangsta.mp3" },
@@ -12,6 +12,9 @@ const tracks = [
   { title: "my strange addiction", artist: "Billie Eilish", side: "SIDE A", src: "music/Billie Eilish - my strange addiction.mp3" },
   { title: "Beware (feat. Lil Wayne & Jhené Aiko)", artist: "Big Sean", side: "SIDE A", src: "music/Big Sean - Beware (feat. Lil Wayne & Jhené Aiko).mp3" },
   { title: "Body", artist: "070 Shake & Christine and the Queens", side: "SIDE A", src: "music/070 Shake & Christine and the Queens - Body.mp3" },
+  { title: "LOVE. (feat. Zacari)", artist: "Kendrick Lamar", side: "SIDE A", src: "music/Kendrick Lamar - LOVE. (feat. Zacari).mp3" },
+
+  // SIDE B (Last 13 songs)
   { title: "316AM", artist: "Jhené Aiko", side: "SIDE B", src: "music/Jhené Aiko - 316AM.mp3" },
   { title: "HEAL YOUR HEART (INTERLUDE)", artist: "Brent Faiyaz", side: "SIDE B", src: "music/Brent Faiyaz - HEAL YOUR HEART (INTERLUDE).mp3" },
   { title: "Hollow", artist: "Victor Ray", side: "SIDE B", src: "music/Victor Ray - Hollow.mp3" },
@@ -29,16 +32,129 @@ const tracks = [
 
 let currentTrack = 0;
 let isPlaying = false;
+let isInserted = false;
 
 const audio = document.getElementById("audio-player");
+const cassette = document.getElementById("cassette");
+const walkmanDoor = document.getElementById("walkman-door");
+const slotGuide = document.getElementById("slot-guide");
+const powerLed = document.getElementById("power-led");
+const promptHint = document.getElementById("prompt-hint");
+
 const playBtn = document.getElementById("play-btn");
 const prevBtn = document.getElementById("prev-btn");
 const nextBtn = document.getElementById("next-btn");
 const flipBtn = document.getElementById("flip-btn");
+const ejectBtn = document.getElementById("eject-btn");
+
 const titleEl = document.getElementById("track-title");
 const artistEl = document.getElementById("track-artist");
 const sideEl = document.getElementById("side-label");
 const reels = document.querySelectorAll(".reel");
+const progressBar = document.getElementById("progress-bar");
+const currentTimeEl = document.getElementById("current-time");
+const totalTimeEl = document.getElementById("total-time");
+const volumeSlider = document.getElementById("volume-slider");
+const tracklistEl = document.getElementById("tracklist");
+
+function insertCassette(autoPlayAfter = false) {
+  if (isInserted) {
+    if (autoPlayAfter) playAudio();
+    return;
+  }
+  isInserted = true;
+  cassette.classList.remove("tilted");
+  cassette.classList.add("inserted");
+  walkmanDoor.classList.add("closed");
+  slotGuide.style.opacity = "0";
+  powerLed.classList.add("on");
+  promptHint.textContent = "🎧 Tape loaded! Ready to play";
+  ejectBtn.textContent = "⏏ Eject";
+
+  playBtn.disabled = false;
+  prevBtn.disabled = false;
+  nextBtn.disabled = false;
+  flipBtn.disabled = false;
+  progressBar.disabled = false;
+
+  if (autoPlayAfter) {
+    setTimeout(() => playAudio(), 450);
+  }
+}
+
+function ejectCassette() {
+  if (!isInserted) {
+    insertCassette(false);
+    return;
+  }
+  pauseAudio();
+  isInserted = false;
+  cassette.classList.remove("inserted");
+  cassette.classList.add("tilted");
+  walkmanDoor.classList.remove("closed");
+  slotGuide.style.opacity = "1";
+  powerLed.classList.remove("on");
+  promptHint.textContent = "✨ Click the cassette to insert it into the player";
+  ejectBtn.textContent = "⏏ Insert";
+
+  playBtn.disabled = true;
+  prevBtn.disabled = true;
+  nextBtn.disabled = true;
+  flipBtn.disabled = true;
+  progressBar.disabled = true;
+}
+
+cassette.addEventListener("click", () => {
+  if (!isInserted) insertCassette(false);
+});
+
+ejectBtn.addEventListener("click", ejectCassette);
+
+function formatTime(seconds) {
+  if (isNaN(seconds)) return "0:00";
+  const mins = Math.floor(seconds / 60);
+  const secs = Math.floor(seconds % 60);
+  return `${mins}:${secs < 10 ? "0" : ""}${secs}`;
+}
+
+function buildTracklist() {
+  tracklistEl.innerHTML = "";
+  let lastSide = "";
+
+  tracks.forEach((track, index) => {
+    if (track.side !== lastSide) {
+      const divider = document.createElement("li");
+      divider.className = "side-divider";
+      divider.textContent = track.side;
+      tracklistEl.appendChild(divider);
+      lastSide = track.side;
+    }
+
+    const li = document.createElement("li");
+    li.className = "track-item";
+    li.dataset.index = index;
+    li.innerHTML = `
+      <span class="track-item-title">${index + 1}. ${track.title}</span>
+      <span class="track-item-artist">${track.artist}</span>
+    `;
+    li.addEventListener("click", () => {
+      currentTrack = index;
+      loadTrack(currentTrack);
+      insertCassette(true);
+    });
+    tracklistEl.appendChild(li);
+  });
+}
+
+function updateActiveTrackItem() {
+  document.querySelectorAll(".track-item").forEach((item) => {
+    const idx = Number(item.dataset.index);
+    item.classList.toggle("active", idx === currentTrack);
+    if (idx === currentTrack) {
+      item.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }
+  });
+}
 
 function loadTrack(index) {
   const track = tracks[index];
@@ -46,47 +162,84 @@ function loadTrack(index) {
   artistEl.textContent = track.artist;
   sideEl.textContent = track.side;
   audio.src = track.src;
+  progressBar.value = 0;
+  currentTimeEl.textContent = "0:00";
+  updateActiveTrackItem();
+}
+
+function playAudio() {
+  if (!isInserted) return;
+  audio.play();
+  isPlaying = true;
+  playBtn.textContent = "⏸ Pause";
+  reels.forEach((reel) => reel.classList.add("spinning"));
+}
+
+function pauseAudio() {
+  audio.pause();
+  isPlaying = false;
+  playBtn.textContent = "▶ Play";
+  reels.forEach((reel) => reel.classList.remove("spinning"));
 }
 
 function togglePlay() {
+  if (!isInserted) return;
   if (isPlaying) {
-    audio.pause();
-    playBtn.textContent = "▶ Play";
-    reels.forEach(reel => reel.classList.remove("spinning"));
+    pauseAudio();
   } else {
-    audio.play();
-    playBtn.textContent = "⏸ Pause";
-    reels.forEach(reel => reel.classList.add("spinning"));
+    playAudio();
   }
-  isPlaying = !isPlaying;
 }
 
 playBtn.addEventListener("click", togglePlay);
 
 nextBtn.addEventListener("click", () => {
+  if (!isInserted) return;
   currentTrack = (currentTrack + 1) % tracks.length;
   loadTrack(currentTrack);
-  if (isPlaying) audio.play();
+  if (isPlaying) playAudio();
 });
 
 prevBtn.addEventListener("click", () => {
+  if (!isInserted) return;
   currentTrack = (currentTrack - 1 + tracks.length) % tracks.length;
   loadTrack(currentTrack);
-  if (isPlaying) audio.play();
+  if (isPlaying) playAudio();
 });
 
 flipBtn.addEventListener("click", () => {
+  if (!isInserted) return;
   const targetSide = tracks[currentTrack].side === "SIDE A" ? "SIDE B" : "SIDE A";
-  const sideIndex = tracks.findIndex(t => t.side === targetSide);
+  const sideIndex = tracks.findIndex((t) => t.side === targetSide);
   if (sideIndex !== -1) {
     currentTrack = sideIndex;
     loadTrack(currentTrack);
-    if (isPlaying) audio.play();
+    if (isPlaying) playAudio();
   }
 });
 
-// Auto-advance to next track when song ends
+audio.addEventListener("loadedmetadata", () => {
+  totalTimeEl.textContent = formatTime(audio.duration);
+});
+
+audio.addEventListener("timeupdate", () => {
+  if (audio.duration) {
+    progressBar.value = (audio.currentTime / audio.duration) * 100;
+    currentTimeEl.textContent = formatTime(audio.currentTime);
+  }
+});
+
+progressBar.addEventListener("input", () => {
+  if (audio.duration) {
+    audio.currentTime = (progressBar.value / 100) * audio.duration;
+  }
+});
+
+volumeSlider.addEventListener("input", () => {
+  audio.volume = volumeSlider.value;
+});
+
 audio.addEventListener("ended", () => nextBtn.click());
 
-// Load first track on startup
+buildTracklist();
 loadTrack(currentTrack);

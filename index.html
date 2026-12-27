@@ -3,33 +3,106 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Mixtape</title>
+  <title>From Sunset to Moonlight ♡</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
   <div class="player-container">
-    <!-- Cassette Body -->
-    <div class="cassette">
-      <div class="label">
-        <span class="side-badge" id="side-label">SIDE A</span>
-        <h2 id="track-title">Loading...</h2>
-        <p id="track-artist">Mixtape Vol. 1</p>
+    <!-- Interactive Stage: Tilted Cassette + Handheld Walkman + Wired Earphones -->
+    <div class="stage" id="stage">
+      <p class="prompt-hint" id="prompt-hint">✨ Click the cassette to insert it into the player</p>
+
+      <!-- Floating Tilted Cassette -->
+      <div class="cassette tilted" id="cassette" title="Click to insert cassette">
+        <div class="screw top-left"></div>
+        <div class="screw top-right"></div>
+        <div class="screw bottom-left"></div>
+        <div class="screw bottom-right"></div>
+
+        <div class="label">
+          <div class="label-header">
+            <span class="side-badge" id="side-label">SIDE A</span>
+            <span class="mixtape-name">From Sunset to Moonlight <span class="drawn-heart">♡</span></span>
+          </div>
+          <div class="ruled-lines">
+            <h2 id="track-title">Select a song</h2>
+            <p id="track-artist">Side A • 13 Tracks</p>
+          </div>
+        </div>
+
+        <div class="window">
+          <div class="reel" id="reel-left"></div>
+          <div class="tape-strip"></div>
+          <div class="reel" id="reel-right"></div>
+        </div>
+
+        <div class="cassette-bottom"></div>
       </div>
 
-      <!-- Tape Window & Spinning Reels -->
-      <div class="window">
-        <div class="reel" id="reel-left"></div>
-        <div class="reel" id="reel-right"></div>
+      <!-- Handheld Cassette Player (Walkman) -->
+      <div class="walkman" id="walkman">
+        <div class="walkman-top-bar">
+          <span class="walkman-brand">WALK-TAPE // NEON-90</span>
+          <span class="power-led" id="power-led"></span>
+        </div>
+
+        <!-- Cassette Slot / Door -->
+        <div class="walkman-door" id="walkman-door">
+          <div class="slot-guide" id="slot-guide">INSERT CASSETTE HERE</div>
+          <div class="door-glass"></div>
+        </div>
+
+        <!-- Side Headphone Jack & Wired Earphones -->
+        <div class="earphone-jack"></div>
+        <svg class="earphone-wires" viewBox="0 0 220 150" fill="none" xmlns="http://w3.org">
+          <!-- Main Cord -->
+          <path d="M 10 15 C 55 15, 45 75, 95 75" stroke="#18181b" stroke-width="4" stroke-linecap="round"/>
+          <path d="M 10 15 C 55 15, 45 75, 95 75" stroke="#00f0ff" stroke-width="1.2" stroke-dasharray="4 4" stroke-linecap="round"/>
+          <!-- Y-Splitter -->
+          <rect x="91" y="70" width="12" height="10" rx="3" fill="#ff00aa"/>
+          <!-- Left Earbud Wire & Bud -->
+          <path d="M 103 73 C 135 60, 145 30, 175 35" stroke="#18181b" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="180" cy="36" r="8" fill="#1e1b38" stroke="#00f0ff" stroke-width="2"/>
+          <circle cx="185" cy="36" r="4" fill="#ff00aa"/>
+          <!-- Right Earbud Wire & Bud -->
+          <path d="M 103 77 C 135 90, 150 115, 182 108" stroke="#18181b" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="187" cy="107" r="8" fill="#1e1b38" stroke="#00f0ff" stroke-width="2"/>
+          <circle cx="192" cy="107" r="4" fill="#ff00aa"/>
+        </svg>
       </div>
+    </div>
+
+    <!-- Progress Scrubber -->
+    <div class="progress-wrapper">
+      <span id="current-time">0:00</span>
+      <input type="range" id="progress-bar" value="0" min="0" max="100" step="0.1" disabled>
+      <span id="total-time">0:00</span>
     </div>
 
     <!-- Tactile Control Buttons -->
     <div class="controls">
-      <button id="prev-btn">⏮ Prev</button>
-      <button id="play-btn">▶ Play</button>
-      <button id="next-btn">Next ⏭</button>
-      <button id="flip-btn">🔄 Flip Side</button>
+      <button id="prev-btn" title="Previous" disabled>⏮</button>
+      <button id="play-btn" disabled>▶ Play</button>
+      <button id="next-btn" title="Next" disabled>⏭</button>
+      <button id="flip-btn" disabled>🔄 Flip</button>
+      <button id="eject-btn" title="Insert or Eject Tape">⏏ Insert</button>
+    </div>
+
+    <!-- Volume Slider -->
+    <div class="volume-wrapper">
+      <span>🔈</span>
+      <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="1">
+      <span>🔊</span>
+    </div>
+
+    <!-- Clickable Tracklist -->
+    <div class="tracklist-box">
+      <div class="tracklist-header">TRACKLIST (26 SONGS)</div>
+      <ul id="tracklist"></ul>
     </div>
 
     <audio id="audio-player"></audio>
